@@ -1,0 +1,217 @@
+{
+	"info": {
+		"_postman_id": "e301c7a9-d803-4286-97fa-1301794affc5",
+		"name": "My Employee _Data Driven tesitng",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50108961",
+		"_collection_link": "https://danavj200315-800232.postman.co/workspace/Myworkspace~1c87d967-6e16-4be7-87e1-7ab9847adfbf/collection/50108961-e301c7a9-d803-4286-97fa-1301794affc5?action=share&source=collection_link&creator=50108961"
+	},
+	"item": [
+		{
+			"name": "create employee",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData=JSON.parse(pm.response.text());\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.environment.set(\"emp_id\", jsonData.id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    { \r\n        \"name\": \"{{name}}\",\r\n        \"role\": \"{{role}}\"\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{employee url}}",
+					"host": [
+						"{{employee url}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get updated Employee",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Compare with previous created user\",()=>{\r",
+							"var jsonData=JSON.parse(pm.response.text())\r",
+							" pm.expect(jsonData.id).to.eql(pm.environment.get(\"emp_id\"))\r",
+							"\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"packages": {},
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{employee url}}/{{emp_id}}",
+					"host": [
+						"{{employee url}}"
+					],
+					"path": [
+						"{{emp_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete the updated employee",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Succesful delete request\",()=>{\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,204]);\r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"{{emp_name}}\",\r\n    \"role\":\"{{emp_role}}\"\r\n}"
+				},
+				"url": {
+					"raw": "{{employee url}}/{{emp_id}}",
+					"host": [
+						"{{employee url}}"
+					],
+					"path": [
+						"{{emp_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Make sure the employee deleted",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Not found ,the employee is deleted\", function () {\r",
+							"    pm.response.to.have.status(404);\r",
+							"});\r",
+							"pm.environment.unset(\"emp_id\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"{{emp_name}}\",\r\n    \"role\":\"{{emp_role}}\"\r\n}"
+				},
+				"url": {
+					"raw": "{{employee url}}/{{emp_id}}",
+					"host": [
+						"{{employee url}}"
+					],
+					"path": [
+						"{{emp_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "employee url",
+			"value": ""
+		}
+	]
+}

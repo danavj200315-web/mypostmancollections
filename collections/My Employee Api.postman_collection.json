@@ -1,0 +1,320 @@
+{
+	"info": {
+		"_postman_id": "3168425b-e0d3-4a7f-a4f3-f139e6657642",
+		"name": "My Employee Api",
+		"description": "THIS IS A CUSTOMIZED API RUNS LOCALLY .TO CREATE OWN API THE FOLLOWING SHOULD BE INSTALLED NODE JS ALONG NPM PACKAGE SO THE JSON SERVER SHOULD BE INSTALLED AND MAKE JSON FILE RUN IT IN CMD PROMT THEN MAKE YOUR API TESTING .THIS IS THE SAMPLE OF THAT,JUST CREATED EMPLOYEE API,IN THIS WE CAN PERFORM CRUD OPERATIONS ON EMPLOYEE DETAILS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50108961",
+		"_collection_link": "https://danavj200315-800232.postman.co/workspace/Myworkspace~1c87d967-6e16-4be7-87e1-7ab9847adfbf/collection/50108961-3168425b-e0d3-4a7f-a4f3-f139e6657642?action=share&source=collection_link&creator=50108961"
+	},
+	"item": [
+		{
+			"name": "get employee details",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Status code name has string\", function () {\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Body matches string\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"id\",\"name\",\"role\")\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{employee url}}",
+					"host": [
+						"{{employee url}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create employee",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"var random=Math.random().toString(36).substring(2);\r",
+							"var name=\"hii\"+random;\r",
+							"var role=\"test\"+random;\r",
+							"pm.environment.set(\"emp_name\",name);\r",
+							"pm.environment.set(\"emp_role\", role);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData=JSON.parse(pm.response.text());\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.environment.set(\"emp_id\", jsonData.id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    { \r\n        \"name\": \"{{emp_name}}\",\r\n        \"role\": \"{{emp_role}}\"\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{employee url}}",
+					"host": [
+						"{{employee url}}"
+					]
+				},
+				"description": "**//pre request script**\n\nvar random=Math.random().toString(36).substring(2);\n\nvar name=\"hii\"+random;\n\nvar role=\"test\"+random;pm.environment.set(\"emp_name\",name);pm.environment.set(\"emp_role\", role);\n\n**//post response script**\n\nvar jsonData=JSON.parse(pm.response.text());  \npm.test(\"Status code is 201\", function () { pm.response.to.have.status(201);});  \npm.environment.set(\"emp_id\", jsonData.id);"
+			},
+			"response": []
+		},
+		{
+			"name": "get updated Employee",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Compare with previous created user\",()=>{\r",
+							"var jsonData=JSON.parse(pm.response.text())\r",
+							" pm.expect(jsonData.id).to.eql(pm.environment.get(\"emp_id\"))\r",
+							"  pm.expect(jsonData.role).to.eql(pm.environment.get(\"emp_role\"))\r",
+							"   pm.expect(jsonData.name).to.eql(pm.environment.get(\"emp_name\"))\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{employee url}}/{{emp_id}}",
+					"host": [
+						"{{employee url}}"
+					],
+					"path": [
+						"{{emp_id}}"
+					]
+				},
+				"description": "**//post response scripts**\n\npm.test(\"Status code is 200\", function () { pm.response.to.have.status(200);});\n\npm.test(\"Compare with previous created user\",()=>{var jsonData=JSON.parse(pm.response.text())\n\npm.expect(jsonData.id).to.eql(pm.environment.get(\"emp_id\")) pm.expect(jsonData.role).to.eql(pm.environment.get(\"emp_role\")) pm.expect(jsonData.name).to.eql(pm.environment.get(\"emp_name\"))});"
+			},
+			"response": []
+		},
+		{
+			"name": "update the created employee",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"var random=Math.random().toString(32).substring(2);\r",
+							"var name=\"kjc\"+random;\r",
+							"var role=\"qualityanalyst\"+random;\r",
+							"pm.environment.set(\"emp_name\",name);\r",
+							"pm.environment.set(\"emp_role\",role);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"{{emp_name}}\",\r\n    \"role\":\"{{emp_role}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{employee url}}/{{emp_id}}",
+					"host": [
+						"{{employee url}}"
+					],
+					"path": [
+						"{{emp_id}}"
+					]
+				},
+				"description": "**//pre request script**\n\nvar random=Math.random().toString(32).substring(2);\n\nvar name=\"kjc\"+random;\n\nvar role=\"qualityanalyst\"+random;pm.environment.set(\"emp_name\",name);pm.environment.set(\"emp_role\",role);\n\n**//post response**\n\npm.test(\"Status code is 200\", function () {    pm.response.to.have.status(200);});"
+			},
+			"response": []
+		},
+		{
+			"name": "delete the updated employee",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Succesful delete request\",()=>{\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,204]);\r",
+							"});\r",
+							"\r",
+							"pm.environment.unset(\"emp_name\");\r",
+							"pm.environment.unset(\"emp_role\");\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"{{emp_name}}\",\r\n    \"role\":\"{{emp_role}}\"\r\n}"
+				},
+				"url": {
+					"raw": "{{employee url}}/{{emp_id}}",
+					"host": [
+						"{{employee url}}"
+					],
+					"path": [
+						"{{emp_id}}"
+					]
+				},
+				"description": "**//post response script**\n\npm.test(\"Succesful delete request\",()=>{    pm.expect(pm.response.code).to.be.oneOf(\\[200,204\\]);});  \npm.environment.unset(\"emp_name\");pm.environment.unset(\"emp_role\");"
+			},
+			"response": []
+		},
+		{
+			"name": "Make sure the employee deleted",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Not found ,the employee is deleted\", function () {\r",
+							"    pm.response.to.have.status(404);\r",
+							"});\r",
+							"pm.environment.unset(\"emp_id\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\":\"{{emp_name}}\",\r\n    \"role\":\"{{emp_role}}\"\r\n}"
+				},
+				"url": {
+					"raw": "{{employee url}}/{{emp_id}}",
+					"host": [
+						"{{employee url}}"
+					],
+					"path": [
+						"{{emp_id}}"
+					]
+				},
+				"description": "**//post response script**\n\npm.test(\"Not found ,the employee is deleted\", function () {    pm.response.to.have.status(404);});pm.environment.unset(\"emp_id\");"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "employee url",
+			"value": "",
+			"type": "default"
+		}
+	]
+}

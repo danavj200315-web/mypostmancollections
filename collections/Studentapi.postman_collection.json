@@ -1,0 +1,245 @@
+{
+	"info": {
+		"_postman_id": "bdaca597-2835-45e3-9539-6a6614c78d91",
+		"name": "Studentapi",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50108961",
+		"_collection_link": "https://danavj200315-800232.postman.co/workspace/Myworkspace~1c87d967-6e16-4be7-87e1-7ab9847adfbf/collection/50108961-bdaca597-2835-45e3-9539-6a6614c78d91?action=share&source=collection_link&creator=50108961"
+	},
+	"item": [
+		{
+			"name": "get student list",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status is 200\",()=>{\r",
+							"    pm.response.to.have.status(200)\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/students",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create the student",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status is 201\",function(){\r",
+							"    pm.response.to.have.status(201)\r",
+							"\r",
+							"});\r",
+							"\r",
+							"pm.collectionVariables.set(\"StudentId\",pm.response.json().id);\r",
+							"\r",
+							"\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n    {\r\n        \r\n        \"name\": \"dl\",\r\n        \"location\": \"chenai\",\r\n        \"phone\": \"12341233456\",\r\n        \"courses\": [\r\n            \"java\",\r\n            \"sql\"\r\n        ]\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/students",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get the created student details",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n    {\r\n        \r\n        \"name\": \"jdl\",\r\n        \"location\": \"chromei\",\r\n        \"phone\": \"12341235456\",\r\n        \"courses\": [\r\n            \"tesing\",\r\n            \"sql\"\r\n        ]\r\n    }"
+				},
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update student detail",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n    {\r\n        \r\n        \"name\": \"jdl\",\r\n        \"location\": \"chromei\",\r\n        \"phone\": \"12341235456\",\r\n        \"courses\": [\r\n            \"tesing\",\r\n            \"sql\"\r\n        ]\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get the updated student by id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete the created student",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ensure the student is deleted",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get all student details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{student_url}}",
+					"host": [
+						"{{student_url}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "student_url",
+			"value": ""
+		},
+		{
+			"key": "StudentId",
+			"value": ""
+		},
+		{
+			"value": ""
+		}
+	]
+}

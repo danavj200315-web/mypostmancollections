@@ -1,0 +1,296 @@
+{
+	"info": {
+		"_postman_id": "730d8164-edf7-4dbc-adbb-8705a01188ed",
+		"name": "StudentApi chianing",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50108961",
+		"_collection_link": "https://danavj200315-800232.postman.co/workspace/Myworkspace~1c87d967-6e16-4be7-87e1-7ab9847adfbf/collection/50108961-730d8164-edf7-4dbc-adbb-8705a01188ed?action=share&source=collection_link&creator=50108961"
+	},
+	"item": [
+		{
+			"name": "get student list",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status is 200\",()=>{\r",
+							"    pm.response.to.have.status(200)\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/students",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create the student",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status is 201\",function(){\r",
+							"    pm.response.to.have.status(201)\r",
+							"\r",
+							"});\r",
+							"\r",
+							"var jsonData=JSON.parse(pm.response.text());\r",
+							"pm.environment.set(\"StudentId\",jsonData.id);\r",
+							"\r",
+							"\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"var random=Math.random().toString(36).substring(2);\r",
+							"var name=\"ld\"+random;\r",
+							"var location=\"ldlocat\"+random;\r",
+							"pm.environment.set(\"Studentname\",name);\r",
+							"pm.environment.set(\"studentlocation\",location);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n    {\r\n        \r\n       \"name\": \"{{Studentname}}\",\r\n        \"location\": \"{{studentlocation}}\",\r\n        \"phone\": \"1234567890\",\r\n        \"courses\": [\r\n            \"java\",\r\n            \"selenium\"]\r\n    }\r\n    ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/students",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"students"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update student detail",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"var random=Math.random().toString(36).substring(2);\r",
+							"var name=\"ld\"+random;\r",
+							"var location=\"ldlocat\"+random;\r",
+							"pm.environment.set(\"Studentname\",name);\r",
+							"pm.environment.set(\"studentlocation\",location);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n        \r\n       \"name\": \"{{Studentname}}\",\r\n        \"location\": \"{{studentlocation}}\",\r\n        \"phone\": \"1234567890\",\r\n        \"courses\": [\r\n            \"java\",\r\n            \"selenium\"]\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get the updated student by id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete the created student",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"\r",
+							"pm.environment.unset(\"Studentname\");\r",
+							"pm.environment.unset(\"studentlocation\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ensure the student is deleted",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.environment.unset(\"StudentId\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{student_url}}/{{StudentId}}",
+					"host": [
+						"{{student_url}}"
+					],
+					"path": [
+						"{{StudentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get all student details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{student_url}}",
+					"host": [
+						"{{student_url}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "student_url",
+			"value": ""
+		},
+		{
+			"key": "StudentId",
+			"value": ""
+		},
+		{
+			"value": ""
+		}
+	]
+}
